@@ -1,4 +1,4 @@
-# ARC Theme
+# ARC Studio Theme
 
 Warm, calm light and dark themes for VS Code, from the ARC identity. Cream paper, ink type, one vermilion accent. Built to code in for ten hours.
 
@@ -25,7 +25,7 @@ C#, TypeScript, Angular templates, SCSS, SQL, Python, JSON, YAML and Markdown, w
 
 ## Install
 
-From the Marketplace: search **ARC Theme** in the Extensions view, then pick **ARC Light** or **ARC Dark** with `Ctrl+K Ctrl+T`.
+From the Marketplace: search **ARC Studio Theme** in the Extensions view, then pick **ARC Light** or **ARC Dark** with `Ctrl+K Ctrl+T`.
 
 From a `.vsix`: Extensions view → `···` → **Install from VSIX…**
 
