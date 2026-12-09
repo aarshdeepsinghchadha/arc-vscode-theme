@@ -1,0 +1,23 @@
+@use 'sass:color';
+
+$cream: #f2ebdd;
+$ink: #15110f;
+$vermilion: #f2441d;
+
+.orders {
+  padding: 1.5rem 2rem;
+  background: $cream;
+  color: $ink;
+
+  &.is-loading { opacity: 0.6; }
+
+  li:hover,
+  li[data-status='open'] {
+    border-left: 3px solid $vermilion;
+    background: color.adjust($cream, $lightness: -4%);
+  }
+
+  @media (max-width: 640px) {
+    padding: 1rem;
+  }
+}

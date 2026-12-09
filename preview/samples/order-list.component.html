@@ -1,0 +1,17 @@
+<section class="orders" [class.is-loading]="loading()">
+  <h2>Open orders</h2>
+
+  @if (loading()) {
+    <p class="muted">Loading…</p>
+  } @else {
+    <ul>
+      @for (order of orders(); track order.id) {
+        <li (click)="select(order)" [attr.data-status]="order.status">
+          <span>{{ order.id | slice: 0 : 8 }}</span>
+          <strong>{{ order.total | currency: 'INR' }}</strong>
+        </li>
+      }
+    </ul>
+    <footer *ngIf="orders().length > 0">Total: {{ totalOf(orders()) | number: '1.2-2' }}</footer>
+  }
+</section>

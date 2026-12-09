@@ -1,0 +1,13 @@
+name: build
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_VERSION: '8.0.x'
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet test --configuration Release # run all tests
+        timeout-minutes: 10

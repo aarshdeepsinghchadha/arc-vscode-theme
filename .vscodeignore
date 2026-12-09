@@ -1,0 +1,9 @@
+.vscode/**
+.github/**
+src/**
+preview/**
+node_modules/**
+screenshots/**
+**/*.vsix
+.gitignore
+CLAUDE.md

@@ -1,0 +1,61 @@
+{
+  "name": "arc-theme",
+  "displayName": "ARC Theme",
+  "description": "Warm, calm light and dark themes from the ARC identity. Cream paper, ink type, one vermilion accent.",
+  "version": "0.1.0",
+  "publisher": "arc",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#F2EBDD",
+    "theme": "light"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aarshdeepsinghchadha/arc-vscode-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/aarshdeepsinghchadha/arc-vscode-theme/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "light theme",
+    "dark theme",
+    "warm",
+    "cream",
+    "arc"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "ARC Light",
+        "uiTheme": "vs",
+        "path": "./themes/arc-light-color-theme.json"
+      },
+      {
+        "label": "ARC Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/arc-dark-color-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "check": "node src/build.mjs --check --verbose",
+    "preview": "node preview/render.mjs",
+    "package": "npm run build && vsce package",
+    "publish:vscode": "npm run build && vsce publish",
+    "publish:ovsx": "npm run build && ovsx publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.0",
+    "ovsx": "^0.10.0",
+    "shiki": "^1.24.0"
+  }
+}
