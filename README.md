@@ -47,6 +47,10 @@ Press `F5` in VS Code to open a window with the theme loaded and the sample file
 | `npm run publish:vscode` | Publishes to the VS Code Marketplace |
 | `npm run publish:ovsx` | Publishes to Open VSX (Cursor, VSCodium, Windsurf) |
 
+## Release
+
+Raise `version` in `package.json` and push to `main`. The Publish workflow builds the themes, runs the contrast checks and publishes to the Marketplace through Trusted Publishing, with no token stored anywhere. A push that leaves the version unchanged publishes nothing.
+
 All colours live in `src/palette.mjs`. Never edit `themes/*.json` by hand: they are generated.
 
 ## Licence

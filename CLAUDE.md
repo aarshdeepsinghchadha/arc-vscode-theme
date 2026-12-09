@@ -24,6 +24,10 @@ VS Code colour theme extension in the ARC identity: ARC Light and ARC Dark. Same
 - `npm run build`, `npm run check`, `npm run preview`, `npm run package`
 - `npm run publish:vscode`, `npm run publish:ovsx`
 
+## Release
+
+- Raise `version` in `package.json` (and add a CHANGELOG entry), push to `main`. `.github/workflows/publish.yml` publishes via Marketplace Trusted Publishing (`vsce publish --oidc --skip-duplicate`). Publisher `arc-studio`, extension `arc-studio.arc-studio-theme`.
+
 ## Git
 
 - Commit as Aarshdeep (`git config user.name "Aarshdeep Singh Chadha"`, `user.email ascnyc29@gmail.com`). No Claude co-author or session trailers.
