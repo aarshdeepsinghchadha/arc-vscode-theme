@@ -1,8 +1,8 @@
 {
   "name": "arc-studio-theme",
   "displayName": "ARC Studio Theme",
-  "description": "Warm, calm light and dark themes from the ARC identity. Cream paper, ink type, one vermilion accent.",
-  "version": "0.1.0",
+  "description": "Ten warm, calm themes from the ARC identity, matched to the ARC wallpapers. Cream paper, ink type, one vermilion cursor.",
+  "version": "0.2.0",
   "publisher": "arc-studio",
   "license": "MIT",
   "icon": "icon.png",
@@ -29,7 +29,13 @@
     "dark theme",
     "warm",
     "cream",
-    "arc"
+    "arc",
+    "wallpaper",
+    "pastel",
+    "navy",
+    "teal",
+    "lavender",
+    "minimal"
   ],
   "contributes": {
     "themes": [
@@ -42,6 +48,46 @@
         "label": "ARC Dark",
         "uiTheme": "vs-dark",
         "path": "./themes/arc-dark-color-theme.json"
+      },
+      {
+        "label": "ARC Paper",
+        "uiTheme": "vs",
+        "path": "./themes/arc-paper-color-theme.json"
+      },
+      {
+        "label": "ARC Glacier",
+        "uiTheme": "vs",
+        "path": "./themes/arc-glacier-color-theme.json"
+      },
+      {
+        "label": "ARC Lilac",
+        "uiTheme": "vs",
+        "path": "./themes/arc-lilac-color-theme.json"
+      },
+      {
+        "label": "ARC Ember",
+        "uiTheme": "vs-dark",
+        "path": "./themes/arc-ember-color-theme.json"
+      },
+      {
+        "label": "ARC Dusk",
+        "uiTheme": "vs-dark",
+        "path": "./themes/arc-dusk-color-theme.json"
+      },
+      {
+        "label": "ARC Tide",
+        "uiTheme": "vs-dark",
+        "path": "./themes/arc-tide-color-theme.json"
+      },
+      {
+        "label": "ARC Ink",
+        "uiTheme": "vs-dark",
+        "path": "./themes/arc-ink-color-theme.json"
+      },
+      {
+        "label": "ARC Graphite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/arc-graphite-color-theme.json"
       }
     ]
   },
