@@ -18,7 +18,7 @@ VS Code colour theme extension in the ARC identity: ten themes (Light, Dark, Pap
 - `src/build.mjs`: writes `themes/*.json`, runs the checks.
 - `preview/render.mjs`: renders `preview/samples` with Shiki (same TextMate grammars as VS Code) into `preview/out/*.html`.
 - `screenshots/`: README images, taken from the preview pages.
-- `vs2022/`: Visual Studio 2022+ VSIX. `.github/workflows/vs2022.yml` converts `themes/*.json` with microsoft/theme-converter (pinned commit) on Windows; `vs2022/convert.mjs` pins each theme's GUID so VS keeps the user's selection across releases. Version lives in `source.extension.vsixmanifest`; raising it on `main` publishes via VsixPublisher with a Trusted Publishing token from `vs2022/token.mjs` (VsixPublisher's own `-oidc` fails the token exchange); `workflow_dispatch` on `main` republishes.
+- `vs2022/`: Visual Studio 2022+ VSIX. `vs2022/build.mjs` writes each theme's `.pkgdef` straight from `src/palette.mjs`: VS 2026 Fluent tokens (`Shell`, `ShellInternal`), the main VS 2022 `Environment` tokens and editor colours, falling back to VS Light/Dark for everything else. Theme GUIDs are fixed there so VS keeps the user's selection across releases. `.github/workflows/vs2022.yml` builds the VSIX on Windows. Version lives in `source.extension.vsixmanifest`; raising it on `main` publishes via VsixPublisher with a Trusted Publishing token from `vs2022/token.mjs` (VsixPublisher's own `-oidc` fails the token exchange); `workflow_dispatch` on `main` republishes.
 
 ## Commands
 
