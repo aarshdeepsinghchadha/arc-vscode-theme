@@ -1,13 +1,13 @@
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 const outDir = join(here, "out");
-const converter = process.argv[2];
+const converter = process.argv[2] && resolve(process.argv[2]);
 
 if (!converter) {
   console.error("Usage: node vs2022/convert.mjs <path to ThemeConverter executable>");
@@ -32,7 +32,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const v of variants) {
       const input = join(work, `${v.name}.json`);
       copyFileSync(join(root, "themes", v.source), input);
-      execFileSync(converter, ["-i", input, "-o", work], { stdio: "inherit" });
+      execFileSync(converter, ["-i", input, "-o", work], { stdio: "inherit", cwd: dirname(converter) });
       const pkgdef = readFileSync(join(work, `${v.name}.pkgdef`), "utf8");
       writeFileSync(join(outDir, v.file), pinThemeGuid(pkgdef, v.guid), "utf8");
       console.log(`${v.name} -> vs2022/out/${v.file}`);
