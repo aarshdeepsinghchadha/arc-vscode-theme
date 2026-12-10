@@ -1,0 +1,20 @@
+name: Probe
+on:
+  push:
+    branches: [probe-themes]
+jobs:
+  probe:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -prerelease -property installationPath
+          foreach ($root in $vs) {
+            "== $root"
+            $files = Get-ChildItem $root -Recurse -Include *.pkgdef,*.vstheme,*.json -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 5000000 } | Select-String -Pattern 'Bubblegum' -List
+            $files | ForEach-Object { $_.Path }
+            foreach ($f in ($files | Select-Object -ExpandProperty Path -Unique)) {
+              "--- $f"
+              Get-Content $f | Select-String -Pattern '^\[\$RootKey\$\\Themes\\\{[^}]+\}\]$' -Context 0,12 | ForEach-Object { $_.Line; $_.Context.PostContext } | Select-Object -First 80
+            }
+          }
