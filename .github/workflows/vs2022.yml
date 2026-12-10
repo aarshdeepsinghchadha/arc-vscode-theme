@@ -19,8 +19,11 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -42,3 +45,34 @@ jobs:
         with:
           name: arc-studio-theme-vs
           path: vs2022/bin/Release/*.vsix
+      - name: Find VsixPublisher
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -prerelease -property installationPath
+          $roots = @($vs) + "$env:USERPROFILE\.nuget\packages\microsoft.vssdk.buildtools"
+          $candidates = $roots | Where-Object { $_ -and (Test-Path $_) } | ForEach-Object { Get-ChildItem $_ -Recurse -Filter VsixPublisher.exe -ErrorAction SilentlyContinue }
+          $found = $null
+          foreach ($c in $candidates) {
+            $help = (& $c.FullName publish 2>&1 | Out-String)
+            "$($c.FullName): oidc=$($help -match '-oidc')"
+            if (-not $found -and $help -match '-oidc') { $found = $c.FullName }
+          }
+          if (-not $found) { throw "No VsixPublisher.exe with -oidc support found" }
+          "VSIX_PUBLISHER=$found" >> $env:GITHUB_ENV
+          exit 0
+      - name: Check version change
+        id: version
+        shell: pwsh
+        run: |
+          $pattern = '<Identity [^>]*Version="([^"]+)"'
+          $now = [regex]::Match((Get-Content vs2022/source.extension.vsixmanifest -Raw), $pattern).Groups[1].Value
+          $before = [regex]::Match((git show HEAD~1:vs2022/source.extension.vsixmanifest 2>$null | Out-String), $pattern).Groups[1].Value
+          "Version $before -> $now"
+          "changed=$([int]($now -ne $before))" >> $env:GITHUB_OUTPUT
+      - name: Publish to Visual Studio Marketplace
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.version.outputs.changed == '1'
+        shell: pwsh
+        working-directory: vs2022
+        run: |
+          & $env:VSIX_PUBLISHER publish -payload "bin\Release\ArcStudioTheme.vsix" -publishManifest "publishManifest.json" -oidc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
