@@ -48,10 +48,17 @@ jobs:
       - name: Find VsixPublisher
         shell: pwsh
         run: |
-          $exe = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.vssdk.buildtools" -Recurse -Filter VsixPublisher.exe | Sort-Object FullName -Descending | Select-Object -First 1
-          if (-not $exe) { throw "VsixPublisher.exe not found" }
-          "VSIX_PUBLISHER=$($exe.FullName)" >> $env:GITHUB_ENV
-          & $exe.FullName publish -help
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -prerelease -property installationPath
+          $roots = @($vs) + "$env:USERPROFILE\.nuget\packages\microsoft.vssdk.buildtools"
+          $candidates = $roots | Where-Object { $_ -and (Test-Path $_) } | ForEach-Object { Get-ChildItem $_ -Recurse -Filter VsixPublisher.exe -ErrorAction SilentlyContinue }
+          $found = $null
+          foreach ($c in $candidates) {
+            $help = (& $c.FullName publish 2>&1 | Out-String)
+            "$($c.FullName): oidc=$($help -match '-oidc')"
+            if (-not $found -and $help -match '-oidc') { $found = $c.FullName }
+          }
+          if (-not $found) { throw "No VsixPublisher.exe with -oidc support found" }
+          "VSIX_PUBLISHER=$found" >> $env:GITHUB_ENV
           exit 0
       - name: Check version change
         id: version
