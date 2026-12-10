@@ -61,5 +61,7 @@ jobs:
         shell: pwsh
         working-directory: vs2022
         run: |
-          & $env:VSIX_PUBLISHER publish -payload "bin\Release\ArcStudioTheme.vsix" -publishManifest "publishManifest.json" -personalAccessToken $env:VS_MARKETPLACE_TOKEN
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $out = & $env:VSIX_PUBLISHER publish -payload "bin\Release\ArcStudioTheme.vsix" -publishManifest "publishManifest.json" -personalAccessToken $env:VS_MARKETPLACE_TOKEN 2>&1 | Out-String
+          $out
+          if ($out -notmatch 'VsixPub0038') { exit 1 }
+          exit 0
