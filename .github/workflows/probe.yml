@@ -8,13 +8,14 @@ jobs:
     steps:
       - shell: pwsh
         run: |
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -all -prerelease -property installationPath
-          foreach ($root in $vs) {
-            "== $root"
-            $files = Get-ChildItem $root -Recurse -Include *.pkgdef,*.vstheme,*.json -ErrorAction SilentlyContinue | Where-Object { $_.Length -lt 5000000 } | Select-String -Pattern 'Bubblegum' -List
-            $files | ForEach-Object { $_.Path }
-            foreach ($f in ($files | Select-Object -ExpandProperty Path -Unique)) {
-              "--- $f"
-              Get-Content $f | Select-String -Pattern '^\[\$RootKey\$\\Themes\\\{[^}]+\}\]$' -Context 0,12 | ForEach-Object { $_.Line; $_.Context.PostContext } | Select-Object -First 80
-            }
-          }
+          $root = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE"
+          Get-ChildItem "$root\Extensions\Microsoft\Copilot\Colors\TintedThemes" | ForEach-Object { "FILE $($_.Name) $($_.Length)" }
+          $hits = Get-ChildItem $root -Recurse -Filter *.pkgdef -ErrorAction SilentlyContinue | Select-String -Pattern 'dcf54a0c-0a13-4c3e-b9d9-cd49a3b40db7' -List | Select-Object -ExpandProperty Path
+          $hits | ForEach-Object { "HIT $_" }
+          New-Item -ItemType Directory out | Out-Null
+          $i = 0
+          foreach ($f in $hits) { $i++; Copy-Item $f "out\$i-$(Split-Path $f -Leaf)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: out
