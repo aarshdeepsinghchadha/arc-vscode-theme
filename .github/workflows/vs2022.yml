@@ -1,0 +1,44 @@
+name: Visual Studio VSIX
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/**
+      - vs2022/**
+      - .github/workflows/vs2022.yml
+  pull_request:
+    paths:
+      - src/**
+      - vs2022/**
+      - .github/workflows/vs2022.yml
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/checkout@v4
+        with:
+          repository: microsoft/theme-converter
+          ref: b9954d32cb8d45e47f02c4cf33c9bea827d68d14
+          path: theme-converter
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+      - run: dotnet build theme-converter/ThemeConverter/ThemeConverter/ThemeConverter.csproj -c Release -o theme-converter/bin
+      - run: node vs2022/convert.mjs theme-converter/bin/ThemeConverter.exe
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild vs2022/ArcStudioTheme.csproj -restore -p:Configuration=Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arc-studio-theme-vs
+          path: vs2022/bin/Release/*.vsix

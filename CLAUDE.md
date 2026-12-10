@@ -18,6 +18,7 @@ VS Code colour theme extension in the ARC identity: ARC Light and ARC Dark. Same
 - `src/build.mjs`: writes `themes/*.json`, runs the checks.
 - `preview/render.mjs`: renders `preview/samples` with Shiki (same TextMate grammars as VS Code) into `preview/out/*.html`.
 - `screenshots/`: README images, taken from the preview pages.
+- `vs2022/`: Visual Studio 2022+ VSIX. `.github/workflows/vs2022.yml` converts `themes/*.json` with microsoft/theme-converter (pinned commit) on Windows; `vs2022/convert.mjs` pins each theme's GUID so VS keeps the user's selection across releases. Version lives in `source.extension.vsixmanifest`.
 
 ## Commands
 
