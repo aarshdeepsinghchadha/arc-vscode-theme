@@ -1,6 +1,6 @@
 # ARC Theme
 
-VS Code colour theme extension in the ARC identity: ARC Light and ARC Dark. Same palette as the ARC site (`aarshdeepsinghchadha/arc`): cream `#F2EBDD`, sand `#E3D8C3`, ink `#15110F`, vermilion `#F2441D`.
+VS Code colour theme extension in the ARC identity: ten themes (Light, Dark, Paper, Glacier, Lilac, Ember, Dusk, Tide, Ink, Graphite), the eight extras matched to the ARC wallpapers (`aarsharc.vercel.app/wallpapers/`). Same palette as the ARC site (`aarshdeepsinghchadha/arc`): cream `#F2EBDD`, sand `#E3D8C3`, ink `#15110F`, vermilion `#F2441D`.
 
 ## Rules
 
@@ -12,7 +12,7 @@ VS Code colour theme extension in the ARC identity: ARC Light and ARC Dark. Same
 
 ## Layout
 
-- `src/palette.mjs`: brand and per-variant palettes (syntax, status, ANSI).
+- `src/palette.mjs`: Light and Dark hand-tuned; the others use `define()`, which derives surfaces, git, status and ANSI colours from a theme's core hues. Every theme's cursor is vermilion.
 - `src/theme.mjs`: maps palette roles to workbench colours, TextMate scopes and semantic tokens.
 - `src/contrast.mjs`: WCAG contrast checks.
 - `src/build.mjs`: writes `themes/*.json`, runs the checks.

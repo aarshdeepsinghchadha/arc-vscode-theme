@@ -142,13 +142,39 @@ function gallery(p, theme) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css(c)}</style></head><body><div class="grid">${cells}</div></body></html>`;
 }
 
+function collection() {
+  const code = readFileSync(join(samplesDir, "order-list.component.ts"), "utf8").split("\n").slice(10, 31).join("\n");
+  const cells = themes
+    .map(({ palette: p, theme }) => {
+      const c = theme.colors;
+      const vars = `--bg:${c["editor.background"]};--fg:${c["editor.foreground"]};--ln:${c["editorLineNumber.foreground"]};--lna:${c["editorLineNumber.activeForeground"]};--hl:${c["editor.lineHighlightBackground"]};--cur:${c["editorCursor.foreground"]}`;
+      return `<div class="cell" style="${vars};background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid ${c["editorGroup.border"]}">
+<div style="display:flex;justify-content:space-between;padding:0 14px;line-height:30px;font:600 12px Inter,system-ui,sans-serif;background:${c["statusBar.background"]};color:${c["statusBar.foreground"]}"><span>${p.name}</span><span>${p.type}</span></div>
+<div class="editor" style="padding:8px 0 10px;font-size:12px;line-height:18px">${renderCode(code, "typescript", p.name, 14)}</div></div>`;
+    })
+    .join("");
+  const style = `*{box-sizing:border-box;margin:0;padding:0} body{background:#F2EBDD}
+.col{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:22px;width:1500px;background:#F2EBDD}
+.cell .editor{background:var(--bg);color:var(--fg);font-family:"JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace}
+.ln{display:flex;white-space:pre} .ln.active{background:var(--hl)}
+.num{width:40px;padding-right:14px;text-align:right;color:var(--ln);flex:none} .ln.active .num{color:var(--lna)}
+.ln.active .code::after{content:"";display:inline-block;width:2px;height:16px;vertical-align:-3px;background:var(--cur);margin-left:1px}`;
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${style}</style></head><body><div class="col">${cells}</div></body></html>`;
+}
+
 const written = [];
-for (const { palette, theme } of themes) {
+themes.forEach(({ palette, theme }, i) => {
   const slug = palette.name.toLowerCase().replace(/\s+/g, "-");
   const wb = join(outDir, `${slug}-workbench.html`);
-  const gl = join(outDir, `${slug}-gallery.html`);
   writeFileSync(wb, workbench(palette, theme, samples[0]));
-  writeFileSync(gl, gallery(palette, theme));
-  written.push(wb, gl);
-}
+  written.push(wb);
+  if (i < 2) {
+    const gl = join(outDir, `${slug}-gallery.html`);
+    writeFileSync(gl, gallery(palette, theme));
+    written.push(gl);
+  }
+});
+const col = join(outDir, "arc-collection.html");
+writeFileSync(col, collection());
+written.push(col);
 console.log(written.join("\n"));

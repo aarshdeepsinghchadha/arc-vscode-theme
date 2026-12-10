@@ -1,23 +1,37 @@
 # ARC Studio Theme
 
-Warm, calm light and dark themes for VS Code, from the ARC identity. Cream paper, ink type, one vermilion accent. Built to code in for ten hours.
+Ten warm, calm themes for VS Code from the ARC identity, each one matched to an [ARC wallpaper](https://aarsharc.vercel.app/wallpapers/). Set the wallpaper, set the theme, and the whole screen matches. Built to code in for ten hours.
+
+![The ARC collection](screenshots/arc-collection.png)
+
+## Themes
+
+| Theme | Mode | Mood |
+| --- | --- | --- |
+| ARC Light | light | Cream paper, ink type, vermilion status bar |
+| ARC Dark | dark | The same palette turned round |
+| ARC Paper | light | Minimal: only keywords, strings and comments in colour |
+| ARC Glacier | light | Pale ice, deep navy type |
+| ARC Lilac | light | Soft lavender, violet keywords |
+| ARC Ember | dark | Deep maroon, high contrast |
+| ARC Dusk | dark | Dusky rose for late nights |
+| ARC Tide | dark | Calm sea teal |
+| ARC Ink | dark | Midnight navy |
+| ARC Graphite | dark | Neutral charcoal, almost monochrome |
+
+Every theme keeps the vermilion cursor, the ARC signature.
 
 ![ARC Light](screenshots/arc-light-workbench.png)
 
-![ARC Dark](screenshots/arc-dark-workbench.png)
-
-## Variants
-
-- **ARC Light**: cream editor, sand sidebar, ink text, vermilion status bar.
-- **ARC Dark**: the same palette turned round. Ink editor, cream text, the same vermilion.
+![ARC Tide](screenshots/arc-tide-workbench.png)
 
 ## Readable by design
 
-Every syntax colour clears WCAG 4.5:1 contrast against the editor background and the current-line highlight. A build script checks this, not the eye. Run `npm run check` to see every pair.
+Every syntax colour in every theme clears WCAG 4.5:1 contrast against the editor background and the current-line highlight. A build script checks this, not the eye. Run `npm run check` to see every pair.
 
 ## Tuned for
 
-C#, TypeScript, Angular templates, SCSS, SQL, Python, JSON, YAML and Markdown, with semantic highlighting on.
+C#, TypeScript, Angular templates, SCSS, SQL, Python, JSON, YAML and Markdown, with semantic highlighting on. Decorators and attributes (`@Component`, `[ApiController]`) get their own plum, static members are italic, and `async`/`await` are bold. Chat, notebooks, testing and the Source Control graph are themed too.
 
 ![ARC Light across languages](screenshots/arc-light-gallery.png)
 
@@ -25,7 +39,7 @@ C#, TypeScript, Angular templates, SCSS, SQL, Python, JSON, YAML and Markdown, w
 
 ## Install
 
-From the Marketplace: search **ARC Studio Theme** in the Extensions view, then pick **ARC Light** or **ARC Dark** with `Ctrl+K Ctrl+T`.
+From the Marketplace: search **ARC Studio Theme** in the Extensions view, then pick any ARC theme with `Ctrl+K Ctrl+T`.
 
 From a `.vsix`: Extensions view → `···` → **Install from VSIX…**
 
