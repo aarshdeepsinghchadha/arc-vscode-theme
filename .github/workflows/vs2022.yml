@@ -19,8 +19,11 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -42,3 +45,27 @@ jobs:
         with:
           name: arc-studio-theme-vs
           path: vs2022/bin/Release/*.vsix
+      - name: Find VsixPublisher
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.vssdk.buildtools" -Recurse -Filter VsixPublisher.exe | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $exe) { throw "VsixPublisher.exe not found" }
+          "VSIX_PUBLISHER=$($exe.FullName)" >> $env:GITHUB_ENV
+          & $exe.FullName publish -help
+          exit 0
+      - name: Check version change
+        id: version
+        shell: pwsh
+        run: |
+          $pattern = '<Identity [^>]*Version="([^"]+)"'
+          $now = [regex]::Match((Get-Content vs2022/source.extension.vsixmanifest -Raw), $pattern).Groups[1].Value
+          $before = [regex]::Match((git show HEAD~1:vs2022/source.extension.vsixmanifest 2>$null | Out-String), $pattern).Groups[1].Value
+          "Version $before -> $now"
+          "changed=$([int]($now -ne $before))" >> $env:GITHUB_OUTPUT
+      - name: Publish to Visual Studio Marketplace
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.version.outputs.changed == '1'
+        shell: pwsh
+        working-directory: vs2022
+        run: |
+          & $env:VSIX_PUBLISHER publish -payload "bin\Release\ArcStudioTheme.vsix" -publishManifest "publishManifest.json" -oidc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
