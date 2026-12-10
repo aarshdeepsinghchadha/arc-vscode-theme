@@ -69,10 +69,13 @@ jobs:
           $before = [regex]::Match((git show HEAD~1:vs2022/source.extension.vsixmanifest 2>$null | Out-String), $pattern).Groups[1].Value
           "Version $before -> $now"
           "changed=$([int]($now -ne $before))" >> $env:GITHUB_OUTPUT
+      - name: Get Marketplace token
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && steps.version.outputs.changed == '1'))
+        run: node vs2022/token.mjs
       - name: Publish to Visual Studio Marketplace
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.version.outputs.changed == '1'
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && steps.version.outputs.changed == '1'))
         shell: pwsh
         working-directory: vs2022
         run: |
-          & $env:VSIX_PUBLISHER publish -payload "bin\Release\ArcStudioTheme.vsix" -publishManifest "publishManifest.json" -oidc
+          & $env:VSIX_PUBLISHER publish -payload "bin\Release\ArcStudioTheme.vsix" -publishManifest "publishManifest.json" -personalAccessToken $env:VS_MARKETPLACE_TOKEN
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
