@@ -45,7 +45,7 @@ From a `.vsix`: Extensions view → `···` → **Install from VSIX…**
 
 ## Visual Studio 2022
 
-`vs2022/` packages the same two themes for Visual Studio 2022 and later. The **Visual Studio VSIX** workflow builds the themes, converts them with Microsoft's [Theme Converter](https://github.com/microsoft/theme-converter) and uploads `ArcStudioTheme.vsix` as a build artifact. Install it by double-clicking, then pick the theme under **Tools → Theme**. Release it by raising `Version` in `vs2022/source.extension.vsixmanifest` and pushing to `main`: the workflow publishes to the Visual Studio Marketplace through Trusted Publishing. A push that leaves the version unchanged publishes nothing.
+`vs2022/` packages the same ten themes for Visual Studio 2022 and later. The **Visual Studio VSIX** workflow builds the themes, converts them with Microsoft's [Theme Converter](https://github.com/microsoft/theme-converter) and uploads `ArcStudioTheme.vsix` as a build artifact. Install it by double-clicking, then pick the theme under **Tools → Theme**. Release it by raising `Version` in `vs2022/source.extension.vsixmanifest` and pushing to `main`: the workflow publishes to the Visual Studio Marketplace through Trusted Publishing. A push that leaves the version unchanged publishes nothing.
 
 ## Develop
 

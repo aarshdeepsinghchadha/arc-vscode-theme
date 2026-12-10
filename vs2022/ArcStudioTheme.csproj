@@ -38,6 +38,38 @@
       <Link>arc-dark.pkgdef</Link>
       <IncludeInVSIX>true</IncludeInVSIX>
     </Content>
+    <Content Include="out\arc-paper.pkgdef">
+      <Link>arc-paper.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-glacier.pkgdef">
+      <Link>arc-glacier.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-lilac.pkgdef">
+      <Link>arc-lilac.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-ember.pkgdef">
+      <Link>arc-ember.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-dusk.pkgdef">
+      <Link>arc-dusk.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-tide.pkgdef">
+      <Link>arc-tide.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-ink.pkgdef">
+      <Link>arc-ink.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
+    <Content Include="out\arc-graphite.pkgdef">
+      <Link>arc-graphite.pkgdef</Link>
+      <IncludeInVSIX>true</IncludeInVSIX>
+    </Content>
     <Content Include="..\icon.png">
       <Link>icon.png</Link>
       <IncludeInVSIX>true</IncludeInVSIX>

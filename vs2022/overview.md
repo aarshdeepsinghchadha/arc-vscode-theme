@@ -1,15 +1,17 @@
 # ARC Studio Theme
 
-Warm, calm light and dark themes for Visual Studio, from the ARC identity. Cream paper, ink type, one vermilion accent. Built to code in for ten hours.
+Ten warm, calm themes for Visual Studio, from the ARC identity. Cream paper, ink type, one vermilion accent. Built to code in for ten hours.
 
 ## Variants
 
 - **ARC Light**: cream editor, sand panels, ink text, vermilion accent.
 - **ARC Dark**: the same palette turned round. Ink editor, cream text, the same vermilion.
+- **ARC Paper, Glacier, Lilac**: light themes matched to the ARC wallpapers.
+- **ARC Ember, Dusk, Tide, Ink, Graphite**: dark themes matched to the ARC wallpapers.
 
 ## Use
 
-After installing, restart Visual Studio and pick **ARC Light** or **ARC Dark** under **Tools → Theme**.
+After installing, restart Visual Studio and pick any ARC theme under **Tools → Theme**.
 
 ## Readable by design
 

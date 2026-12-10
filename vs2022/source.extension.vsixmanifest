@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
   <Metadata>
-    <Identity Id="arc-studio.arc-studio-theme-vs" Version="0.1.0" Language="en-US" Publisher="ARC" />
+    <Identity Id="arc-studio.arc-studio-theme-vs" Version="0.2.0" Language="en-US" Publisher="ARC" />
     <DisplayName>ARC Studio Theme</DisplayName>
-    <Description xml:space="preserve">Warm, calm light and dark themes from the ARC identity. Cream paper, ink type, one vermilion accent.</Description>
+    <Description xml:space="preserve">Ten warm, calm themes from the ARC identity, matched to the ARC wallpapers. Cream paper, ink type, one vermilion accent.</Description>
     <MoreInfo>https://github.com/aarshdeepsinghchadha/arc-vscode-theme</MoreInfo>
     <License>LICENSE</License>
     <Icon>icon.png</Icon>
-    <Tags>theme, light theme, dark theme, warm, cream, arc</Tags>
+    <Tags>theme, light theme, dark theme, warm, cream, arc, wallpaper, pastel, minimal</Tags>
   </Metadata>
   <Installation>
     <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.0,19.0)">
@@ -23,5 +23,13 @@
   <Assets>
     <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-light.pkgdef" />
     <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-dark.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-paper.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-glacier.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-lilac.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-ember.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-dusk.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-tide.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-ink.pkgdef" />
+    <Asset Type="Microsoft.VisualStudio.VsPackage" d:Source="File" Path="arc-graphite.pkgdef" />
   </Assets>
 </PackageManifest>
