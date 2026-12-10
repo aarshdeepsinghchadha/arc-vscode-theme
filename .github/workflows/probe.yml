@@ -8,14 +8,22 @@ jobs:
     steps:
       - shell: pwsh
         run: |
-          $root = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE"
-          Get-ChildItem "$root\Extensions\Microsoft\Copilot\Colors\TintedThemes" | ForEach-Object { "FILE $($_.Name) $($_.Length)" }
-          $hits = Get-ChildItem $root -Recurse -Filter *.pkgdef -ErrorAction SilentlyContinue | Select-String -Pattern 'dcf54a0c-0a13-4c3e-b9d9-cd49a3b40db7' -List | Select-Object -ExpandProperty Path
-          $hits | ForEach-Object { "HIT $_" }
-          New-Item -ItemType Directory out | Out-Null
-          $i = 0
-          foreach ($f in $hits) { $i++; Copy-Item $f "out\$i-$(Split-Path $f -Leaf)" }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: out
+          $f = "C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\CommonExtensions\Platform\Theme.Bubblegum.pkgdef"
+          $lines = Get-Content $f
+          $section = ""
+          foreach ($l in $lines) {
+            if ($l -match '^\[(.+)\]$') { $section = $Matches[1]; "SEC $section"; continue }
+            if ($l -match '^"Data"=hex:(.+)$') {
+              $b = [byte[]]($Matches[1].Split(',') | ForEach-Object { [Convert]::ToByte($_,16) })
+              $o = 28; $n = [BitConverter]::ToInt32($b,$o); $o += 4
+              for ($k=0; $k -lt $n; $k++) {
+                $len = [BitConverter]::ToInt32($b,$o); $o += 4
+                $name = [Text.Encoding]::UTF8.GetString($b,$o,$len); $o += $len
+                $vals = @()
+                for ($j=0; $j -lt 2; $j++) { $t = $b[$o]; $o++; if ($t -eq 1 -or $t -eq 2 -or $t -eq 3 -or $t -eq 5) { $vals += ('{0}:{1:X2}{2:X2}{3:X2}{4:X2}' -f $t,$b[$o],$b[$o+1],$b[$o+2],$b[$o+3]); $o += 4 } else { $vals += "$t" } }
+                "  $name | $($vals -join ' | ')"
+              }
+              continue
+            }
+            "  $l"
+          }
