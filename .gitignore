@@ -1,3 +1,6 @@
 node_modules/
 *.vsix
 preview/out/
+vs2022/out/
+vs2022/bin/
+vs2022/obj/
