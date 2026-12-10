@@ -1,0 +1,12 @@
+{
+  "model": "sonnet",
+  "permissions": {
+    "deny": [
+      "Read(./package-lock.json)",
+      "Read(./node_modules/**)",
+      "Read(./themes/**)",
+      "Read(./preview/out/**)",
+      "Read(./*.vsix)"
+    ]
+  }
+}

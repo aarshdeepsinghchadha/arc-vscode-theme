@@ -37,3 +37,12 @@ VS Code colour theme extension in the ARC identity: ten themes (Light, Dark, Pap
 
 - No comments unless functionally required.
 - Minimal changes scoped to the task.
+
+## Token rules
+
+- One task per session. Read only the files the task needs; never scan the whole repo.
+- Change queue is `docs/TODO.md`. When given item numbers (e.g. "do TODO 1-3"), do only those, tick each and move it to Done, one commit per item.
+- Don't read lock files, build output or generated files.
+- Verify with the build or tests, not by re-reading files.
+- Reply in max 3 lines: what changed, build result, anything blocking. No code pasted back, no file summaries.
+- If a task needs a decision, ask one short question instead of exploring options.
